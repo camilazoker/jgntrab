@@ -1,0 +1,176 @@
+/* Definição de variáveis (custom properties) para cores e fontes */
+:root {
+    --color-background-light: #f0f4f8;
+    --color-text-light: #333;
+    --color-card-front-light: #fff;
+    --color-card-back-light: #007bff;
+    --color-text-card-back-light: #fff;
+    --color-header-bg-light: #e2eaf5;
+
+    --font-family-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --border-radius: 10px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Modo escuro - as variáveis são sobrescritas */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-background-light: #1a202c;
+        --color-text-light: #e2e8f0;
+        --color-card-front-light: #2d3748;
+        --color-card-back-light: #4299e1;
+        --color-text-card-back-light: #fff;
+        --color-header-bg-light: #2c3546;
+    }
+}
+
+/* Reset básico e estilos globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family-primary);
+    background-color: var(--color-background-light);
+    color: var(--color-text-light);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* Layout com Flexbox para o cabeçalho */
+.header {
+    background-color: var(--color-header-bg-light);
+    padding: 2rem;
+    text-align: center;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    margin-bottom: 2rem;
+}
+
+/* Efeito de Card 3D */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    perspective: 1000px; /* Define a perspectiva para o efeito 3D */
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s; /* Transição para o movimento de giro */
+    transform-style: preserve-3d; /* Mantém os filhos no espaço 3D */
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg); /* Faz a carta girar no eixo Y ao passar o mouse */
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Esconde a face traseira quando ela não está virada para a frente */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+}
+
+.card-front {
+    background-color: var(--color-card-front-light);
+    color: var(--color-text-light);
+}
+
+.card-back {
+    background-color: var(--color-card-back-light);
+    color: var(--color-text-card-back-light);
+    transform: rotateY(180deg); /* Vira a face de trás para que fique visível após o giro */
+}
+
+/* Layout com CSS Grid para a seção de itens */
+.grid-section {
+    margin-top: 3rem;
+}
+
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Layout responsivo com auto-fit */
+    gap: 1.5rem;
+}
+
+.grid-item {
+    background-color: var(--color-card-front-light);
+    padding: 2rem;
+    text-align: center;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: translateY(-5px); /* Efeito sutil ao passar o mouse */
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilos para o rodapé */
+.footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 1px solid #ccc;
+    font-size: 0.9rem;
+}
+
+/* Animação adicional para o título */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header h1 {
+    animation: fadeInSlideUp 1s ease-out;
+}
+
+/* Estilos para telas menores (Responsividade) */
+@media (max-width: 768px) {
+    .header {
+        padding: 1.5rem;
+    }
+
+    .main-content {
+        padding: 0 1rem;
+    }
+
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
